@@ -5,7 +5,6 @@ import Keycloak from "keycloak-connect"
 import morgan from "morgan"
 import applicationRoute from "./routes/application.route"
 import permissionRoute from "./routes/permission.route"
-import notificationRoute from "./routes/notification.route"
 
 const corsOptions = {
     origin: process.env.ORIGIN_URL || process.env.OPENSHIFT_NODEJS_ORIGIN_URL || "http://localhost:3006",
@@ -37,7 +36,6 @@ app.use(keycloak.middleware())
 
 app.use("/permission", keycloak.protect(), permissionRoute)
 app.use("/applications", keycloak.protect(), applicationRoute)
-app.use("/notification", keycloak.protect(), notificationRoute)
 
 const port = process.env.PORT || "8002"
 app.listen(port, () => {

@@ -4,7 +4,7 @@
 import axios from "axios"
 import https from "https"
 
-export const getPermission = async (guid: string, isIDIR: boolean) => {
+export const getPermissions = async (guid: string, isIDIR: boolean) => {
     const url = process.env.SAM_API_URL as string
     const username = process.env.SAM_API_USERNAME as string
     const password = process.env.SAM_API_PASSWORD as string
@@ -28,6 +28,14 @@ export const getPermission = async (guid: string, isIDIR: boolean) => {
             console.log(error)
             return error
         })
-    console.log("REZ: ", response.data)
     return response.data
+}
+
+export const hasPermission = async (guid: string) => {
+    let permissions = await getPermissions(guid, true)
+    if (!permissions) {
+        return false
+    }
+    permissions = permissions.filter((item: any) => item.Application === "OES" && item.Role === "CEP App")
+    return permissions.length > 0
 }

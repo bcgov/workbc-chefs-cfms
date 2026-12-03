@@ -19,15 +19,13 @@ export const getPermission = async (req: any, res: express.Response) => {
         if (!guid || !isIDIR) {
             return res.status(403).send("Access denied")
         }
-        let permissionResponse = await permissionService.getPermission(guid, isIDIR)
+
+        let permissionResponse = await permissionService.getPermissions(guid, isIDIR)
         if (!permissionResponse) {
             return res.status(500).send("Server Error")
         }
         permissionResponse = permissionResponse.filter(
-            (item: any) =>
-                // Only support catchments 1 - 45.
-                // TODO: New application code for CHEFS-CFMS
-                item.Application === "WGS" && Number(item.Catchment) > 100 && Number(item.Catchment) < 146
+            (item: any) => item.Application === "OES" && item.Role === "CEP App"
         )
         return res.status(200).send({
             permissions: permissionResponse,
