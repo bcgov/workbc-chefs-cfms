@@ -51,9 +51,9 @@ export const dataProvider = {
             }
         })
     },
-    getCounts: (resource: any, params: { filter: any }) => {
+    getCounts: (resource: any) => {
         const query = {
-            filter: JSON.stringify(params.filter)
+            filter: ""
         }
         return httpClient(`${apiUrl}/${resource}/counts?${stringify(query)}`, {
             headers: new Headers({
