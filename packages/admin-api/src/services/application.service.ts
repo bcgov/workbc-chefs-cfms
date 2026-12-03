@@ -15,9 +15,6 @@ export const getAllApplications = async (
             if (filters.id) {
                 queryBuilder.where("id", Number(filters.id))
             }
-            if (filters.catchmentno && Number(filters.catchmentno) !== 0) {
-                queryBuilder.where("catchmentno", Number(filters.catchmentno))
-            }
             if (filters.status) {
                 queryBuilder.where("status", filters.status)
             }
@@ -77,12 +74,6 @@ export const updateApplication = async (id: string, username: string, data: any,
                 queryBuilder.update("updated_date", new Date().toISOString())
                 if (data.status) {
                     queryBuilder.update("status", data.status)
-                }
-                if (data.catchmentNo) {
-                    queryBuilder.update("catchmentno", data.catchmentNo)
-                }
-                if (data.workBcCentre) {
-                    queryBuilder.update("workbc_centre", data.workBcCentre)
                 }
                 if (trx) {
                     queryBuilder.transacting(trx)

@@ -11,10 +11,8 @@ import { COLOURS } from "./Colours"
 import { dataProvider } from "./DataProvider/DataProvider"
 import Footer from "./Footer"
 import Layout from "./Layout"
-import { CatchmentProvider } from "./common/contexts/CatchmentContext/CatchmentContext"
 import "@bcgov/bc-sans/css/BCSans.css"
 import { Route } from "react-router-dom"
-import { parseCatchments } from "./utils/parseCatchments"
 import Loader from "./common/components/Loader"
 
 const initOptions = {
@@ -42,7 +40,6 @@ const onToken = async () => {
         }
     })
     localStorage.setItem("provider", res.data.provider)
-    localStorage.setItem("permissions", JSON.stringify(parseCatchments(res.data.permissions)))
     localStorage.setItem("access", res.data.access)
     window.dispatchEvent(new Event("storage"))
 }
@@ -249,10 +246,8 @@ function App() {
                 checkLoginIframe: false
             }}
         >
-            <CatchmentProvider>
-                <CustomAdminWithKeycloak />
-                <Footer />
-            </CatchmentProvider>
+            <CustomAdminWithKeycloak />
+            <Footer />
         </ReactKeycloakProvider>
     )
 }

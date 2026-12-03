@@ -4,7 +4,6 @@
 import { useKeycloak } from "@react-keycloak/web"
 import jwt_decode from "jwt-decode"
 import axios from "axios"
-import { parseCatchments } from "../utils/parseCatchments"
 import { setEnvVariables } from "../utils/index"
 
 const useAuthProvider = () => {
@@ -45,7 +44,7 @@ const useAuthProvider = () => {
                     }
                 })
                 .then((res) => {
-                    ret = parseCatchments(res.data.permissions)
+                    ret = res.data.permissions
                 })
                 .catch((err) => {
                     console.log("error getting permissions")

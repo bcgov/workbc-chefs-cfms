@@ -4,30 +4,9 @@
 import { knex } from "../config/db-config"
 import * as applicationService from "../services/application.service"
 import * as formService from "../services/form.service"
-import * as emailController from "../controllers/email.controller"
 
 const updateApplication = async (application: any, data: any, username: string, trx: any) => {
     const numUpdated = await applicationService.updateApplication(application.id, username, data, trx)
-    const applicationCancelled = data.status && data.status === "Cancelled"
-    const catchmentUpdated =
-        (data.catchmentNo && !application.catchmentno) ||
-        (data.catchmentNo && application.catchmentno && data.catchmentNo !== application.catchmentno)
-    const workBcCentreUpdated =
-        (data.workBcCentre && !application.workbc_centre) ||
-        (data.workBcCentre && application.workbc_centre && data.workBcCentre !== application.workbc_centre)
-    if (!catchmentUpdated && !workBcCentreUpdated && !applicationCancelled) {
-        return numUpdated
-    }
-
-    // update the chefs form if required //
-    if (catchmentUpdated) {
-        await updateChefsCatchment(application.form_type, application.form_submission_id, data.catchmentNo)
-
-        // send notifications to the catchment if requested //
-        if (data.sendNotifications === true) {
-            await emailController.sendEmail("Application", data.catchmentNo)
-        }
-    }
     return numUpdated
 }
 
