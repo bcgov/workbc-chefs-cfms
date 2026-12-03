@@ -53,8 +53,7 @@ export const getApplicationCounts = async (req: any, res: express.Response) => {
         if (!hasPermission) {
             return res.status(403).send("Forbidden")
         }
-        const filter = req.query.filter ? JSON.parse(req.query.filter) : {}
-        const applicationCounts = await applicationService.getApplicationCounts(filter.catchmentno)
+        const applicationCounts = await applicationService.getApplicationCounts()
         return res.status(200).send(applicationCounts)
     } catch (e: unknown) {
         console.log(e)

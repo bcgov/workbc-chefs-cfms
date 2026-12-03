@@ -51,25 +51,13 @@ export const getAllApplications = async (
     return applications
 }
 
-export const getApplicationCounts = async (catchmentno: string) => {
-    let applicationCounts
-    if (Number(catchmentno) !== 0) {
-        // 0 <=> all catchments
-        applicationCounts = knex
-            .select("status")
-            .count("*")
-            .from("applications")
-            .whereNot("status", "Deleted")
-            .where("catchmentno", Number(catchmentno))
-            .groupBy("status")
-    } else {
-        applicationCounts = knex
-            .select("status")
-            .count("*")
-            .from("applications")
-            .whereNot("status", "Deleted")
-            .groupBy("status")
-    }
+export const getApplicationCounts = async () => {
+    let applicationCounts = knex
+        .select("status")
+        .count("*")
+        .from("applications")
+        .whereNot("status", "Deleted")
+        .groupBy("status")
 
     return applicationCounts
 }
