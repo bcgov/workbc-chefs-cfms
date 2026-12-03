@@ -6,8 +6,8 @@ import { ListAside } from "../common/components/ListAside/ListAside"
 
 export const applicationStatusFilters = {
     All: { label: "All" },
-    Draft: { label: "Draft", status: ["Draft"] },
-    Submitted: { label: "Submitted", status: ["New"] }
+    Draft: { label: "Draft", status: "Draft" },
+    Submitted: { label: "Submitted", status: "New" }
 }
 
 export const ApplicationList = (props: any) => {

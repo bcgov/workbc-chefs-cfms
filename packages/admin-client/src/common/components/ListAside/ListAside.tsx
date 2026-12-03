@@ -84,8 +84,8 @@ export const ListAside: React.FC<ListAsideProps> = ({ statusFilters, statusFilte
                         <span style={{ color: COLOURS.MEDIUMGREY }}>
                             {statusFilters[key].label === "All"
                                 ? counts["All"]
-                                : statusFilters[key].label in counts
-                                  ? counts[statusFilters[key].label]
+                                : statusFilters[key].status in counts
+                                  ? counts[statusFilters[key].status]
                                   : "0"}
                         </span>
                         <span style={ScreenReaderOnly}>
