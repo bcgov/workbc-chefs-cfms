@@ -17,7 +17,6 @@ import { ListActions } from "../common/components/ListActions/ListActions"
 import { ListAside } from "../common/components/ListAside/ListAside"
 import { DatagridStyles } from "../common/styles/DatagridStyles"
 import { SharedWithModal } from "../common/components/SharedWithField/SharedWithModal"
-import { SharedWithField } from "../common/components/SharedWithField/SharedWithField"
 import { UserContext } from "../common/contexts/UserContext"
 import DeleteIcon from "@mui/icons-material/Delete"
 
@@ -63,12 +62,6 @@ export const ApplicationList = (props: any) => {
             return "" // rowClick expects a path to be returned
         }
     }
-
-    const openModal = useCallback((formId, sharedUsers) => {
-        setSharedFormId(formId)
-        setSharedUsers(sharedUsers)
-        setModalIsOpen(true)
-    }, [])
 
     const closeModal = useCallback(() => {
         setSharedFormId("")
