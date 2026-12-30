@@ -48,6 +48,12 @@ jobs:
                     - imagename: "workbc-chefs-cfms-external-api"
                       context: "./packages/external-api"
                       env: false
+                    - imagename: "workbc-chefs-cfms-admin-api"
+                      context: "./packages/admin-api"
+                      env: false
+                    - imagename: "workbc-chefs-cfms-admin-client"
+                      context: "./packages/admin-client"
+                      env: true
         steps:
             - name: Extract branch name
               shell: bash
@@ -123,6 +129,8 @@ jobs:
                       REACT_APP_VIEW_URL=${{ vars.REACT_APP_VIEW_URL }}
                       VITE_APPLICANT_URL=${{ vars.VITE_APPLICANT_URL }}
                       VITE_ADMIN_URL=${{ vars.VITE_ADMIN_URL }}
+                      REACT_APP_ADMIN_API_URL=${{ vars.REACT_APP_ADMIN_API_URL }}
+                      REACT_APP_MINISTRY_VIEW_URL=${{ vars.REACT_APP_MINISTRY_VIEW_URL }}
                   extra-args: --ulimit nofile=4096:4096
             # Push to specified registry
             - name: Push Static To OpenShift Image repo

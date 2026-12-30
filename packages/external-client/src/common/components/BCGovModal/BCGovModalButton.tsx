@@ -14,7 +14,7 @@ const ModalButton: React.FC<ModalButtonProps> = ({ text, showIcon, onClick, aria
     if (showIcon) {
         extLinkIcon = (
             <img
-                width="20em"
+                width="35em"
                 src="/external-link-alt-solid.svg"
                 alt=""
                 style={{ transform: "translate(0.5em, 0.12em)", padding: "0em 1.25em 0em 0em" }}

@@ -28,7 +28,10 @@ const ServiceProviderCard = () => (
             </Grid>
             <Grid item xs>
                 <Box display="flex" height="100%" justifyContent="center" alignItems="end" sx={{ flexGrow: 1 }}>
-                    <BCGovPrimaryButton text="Administrator Login" onClick={() => {}} />
+                    <BCGovPrimaryButton
+                        text="Administrator Login"
+                        onClick={() => window.open(import.meta.env.VITE_ADMIN_URL, "_self")}
+                    />
                 </Box>
             </Grid>
         </Grid>

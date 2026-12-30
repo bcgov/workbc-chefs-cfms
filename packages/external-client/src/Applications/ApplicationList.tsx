@@ -1,4 +1,4 @@
-import { Box, Chip, Button, Tooltip } from "@mui/material"
+import { Box, Chip, Button, Tooltip, Typography, Link } from "@mui/material"
 import { useState, useCallback, useEffect, useContext } from "react"
 import {
     FunctionField,
@@ -10,16 +10,18 @@ import {
     useGetIdentity,
     useRedirect,
     useUpdate,
-    useRefresh
+    useRefresh,
+    Pagination
 } from "react-admin"
 import CustomDatagrid from "../common/components/CustomDatagrid/CustomDatagrid"
 import { ListActions } from "../common/components/ListActions/ListActions"
 import { ListAside } from "../common/components/ListAside/ListAside"
 import { DatagridStyles } from "../common/styles/DatagridStyles"
 import { SharedWithModal } from "../common/components/SharedWithField/SharedWithModal"
-import { SharedWithField } from "../common/components/SharedWithField/SharedWithField"
 import { UserContext } from "../common/contexts/UserContext"
 import DeleteIcon from "@mui/icons-material/Delete"
+import ModalButton from "../common/components/BCGovModal/BCGovModalButton"
+import BCGovModal from "../common/components/BCGovModal/BCGovModal"
 
 export const applicationStatusFilters = {
     All: { label: "All", status: ["Draft", "New"] },
@@ -33,6 +35,7 @@ export const ApplicationList = (props: any) => {
     const redirect = useRedirect()
     const refresh = useRefresh()
     const [modalIsOpen, setModalIsOpen] = useState(false)
+    const [disclaimerModalIsOpen, setDisclaimerModalIsOpen] = useState(false)
     const [sharedUsers, setSharedUsers] = useState([])
     const [sharedFormId, setSharedFormId] = useState("")
     const [allowSharing, setAllowSharing] = useState(false)
@@ -64,10 +67,12 @@ export const ApplicationList = (props: any) => {
         }
     }
 
-    const openModal = useCallback((formId, sharedUsers) => {
-        setSharedFormId(formId)
-        setSharedUsers(sharedUsers)
-        setModalIsOpen(true)
+    const openDisclaimerModal = useCallback(() => {
+        setDisclaimerModalIsOpen(true)
+    }, [])
+
+    const closeDisclaimerModal = useCallback(() => {
+        setDisclaimerModalIsOpen(false)
     }, [])
 
     const closeModal = useCallback(() => {
@@ -116,6 +121,27 @@ export const ApplicationList = (props: any) => {
                                         field: "created_date,form_submitted_date,updated_date",
                                         order: "DESC"
                                     }}
+                                    pagination={
+                                        <Box
+                                            sx={{
+                                                width: "100%",
+                                                display: "flex",
+                                                paddingTop: 0
+                                            }}
+                                        >
+                                            <Box sx={{ flex: 1 }}>
+                                                <ModalButton
+                                                    text="Don't see your application?"
+                                                    showIcon={true}
+                                                    onClick={openDisclaimerModal}
+                                                    ariaHasPopup="dialog"
+                                                />
+                                            </Box>
+                                            <Box sx={{ flex: 2 }}>
+                                                <Pagination></Pagination>
+                                            </Box>
+                                        </Box>
+                                    }
                                 >
                                     <CustomDatagrid
                                         sx={DatagridStyles}
@@ -241,6 +267,27 @@ export const ApplicationList = (props: any) => {
                     />
                 </Box>
             )}
+            <Box>
+                <BCGovModal
+                    isOpen={disclaimerModalIsOpen}
+                    onRequestClose={closeDisclaimerModal}
+                    contentLabel="Don't see your application?"
+                >
+                    <div className="accessibility-features-modal-container">
+                        <div className="accessibility-features-title">
+                            <h1>Don't see your application?</h1>
+                            <p>
+                                Your application might have been automatically hidden if it hasn't been updated in over
+                                30 days.
+                                <br />
+                                <br />
+                                <span>For missing application inquiries, please email the CEP team at </span>
+                                <a href="mailto:CEPTEAM@gov.bc.ca">CEPTEAM@gov.bc.ca</a>
+                            </p>
+                        </div>
+                    </div>
+                </BCGovModal>
+            </Box>
         </>
     )
 }
