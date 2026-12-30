@@ -11,7 +11,7 @@ const modalStyles = {
         marginRight: "-50%",
         transform: "translate(-50%, -50%)",
         borderRadius: "6px",
-        maxWidth: "47em",
+        maxWidth: "49 em",
         boxShadow: "0 0 30px 0 rgb(0 0 0 / 15%)",
         maxHeight: "80%",
         fontFamily: "'BCSans', 'Noto Sans', Verdana, Arial, sans-serif"
